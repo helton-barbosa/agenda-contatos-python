@@ -14,57 +14,111 @@ def adicionar_contato(contatos):
     nome = input("Nome: ")
     telefone = input("Telefone: ")
     email = input("Email: ")
+
     contatos.append({
         "nome": nome,
         "telefone": telefone,
         "email": email,
         "favorito": False
     })
-    print("Contato adicionado com sucesso!")
+
+    input("\nContato adicionado com sucesso! Pressione ENTER para continuar...")
 
 
 def listar_contatos(contatos):
     if not contatos:
-        print("Nenhum contato cadastrado.")
+        input("Nenhum contato cadastrado. Pressione ENTER para continuar...")
         return
+
     for i, c in enumerate(contatos):
         fav = "★" if c["favorito"] else ""
         print(f"{i+1}. {c['nome']} {fav} — {c['telefone']} — {c['email']}")
+
+    input("\nPressione ENTER para continuar...")
 
 
 def editar_contato(contatos):
     listar_contatos(contatos)
     index = int(input("Número do contato: ")) - 1
+
     if 0 <= index < len(contatos):
-        contatos[index]["nome"] = input("Novo nome: ")
-        contatos[index]["telefone"] = input("Novo telefone: ")
-        contatos[index]["email"] = input("Novo email: ")
-        print("Contato atualizado com sucesso!")
+        contato = contatos[index]
+
+        novo_nome = input(f"Novo nome [{contato['nome']}]: ")
+        novo_telefone = input(f"Novo telefone [{contato['telefone']}]: ")
+        novo_email = input(f"Novo email [{contato['email']}]: ")
+
+        if novo_nome:
+            contato["nome"] = novo_nome
+        if novo_telefone:
+            contato["telefone"] = novo_telefone
+        if novo_email:
+            contato["email"] = novo_email
+
+        input("\nContato atualizado com sucesso! Pressione ENTER para continuar...")
     else:
-        print("Contato não encontrado.")
+        input("Contato não encontrado. Pressione ENTER para continuar...")
 
 
 def toggle_favorito(contatos):
     listar_contatos(contatos)
     index = int(input("Número do contato: ")) - 1
-    contatos[index]["favorito"] = not contatos[index]["favorito"]
-    print("Status de favorito alterado.")
+
+    if 0 <= index < len(contatos):
+        contatos[index]["favorito"] = not contatos[index]["favorito"]
+        input("Status de favorito alterado. Pressione ENTER para continuar...")
+    else:
+        input("Contato não encontrado. Pressione ENTER para continuar...")
 
 
 def listar_favoritos(contatos):
     favoritos = [c for c in contatos if c["favorito"]]
+
     if not favoritos:
-        print("Nenhum favorito.")
+        input("Nenhum favorito. Pressione ENTER para continuar...")
         return
+
     for c in favoritos:
         print(f"{c['nome']} — {c['telefone']} — {c['email']} ★")
+
+    input("\nPressione ENTER para continuar...")
 
 
 def remover_contato(contatos):
     listar_contatos(contatos)
     index = int(input("Número do contato: ")) - 1
+
     if 0 <= index < len(contatos):
         contatos.pop(index)
-        print("Contato removido com sucesso.")
+        input("Contato removido com sucesso. Pressione ENTER para continuar...")
     else:
-        print("Contato não encontrado.")
+        input("Contato não encontrado. Pressione ENTER para continuar...")
+
+
+def main():
+    contatos = []
+
+    while True:
+        opcao = menu()
+
+        if opcao == "1":
+            adicionar_contato(contatos)
+        elif opcao == "2":
+            listar_contatos(contatos)
+        elif opcao == "3":
+            editar_contato(contatos)
+        elif opcao == "4":
+            toggle_favorito(contatos)
+        elif opcao == "5":
+            listar_favoritos(contatos)
+        elif opcao == "6":
+            remover_contato(contatos)
+        elif opcao == "0":
+            print("Encerrando programa.")
+            break
+        else:
+            input("Opção inválida! Pressione ENTER para continuar...")
+
+
+if __name__ == "__main__":
+    main()
