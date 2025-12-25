@@ -42,3 +42,10 @@ def editar_contato(contatos):
         print("Contato atualizado com sucesso!")
     else:
         print("Contato não encontrado.")
+
+
+def toggle_favorito(contatos):
+    listar_contatos(contatos)
+    index = int(input("Número do contato: ")) - 1
+    contatos[index]["favorito"] = not contatos[index]["favorito"]
+    print("Status de favorito alterado.")
