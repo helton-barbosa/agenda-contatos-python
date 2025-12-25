@@ -1,0 +1,21 @@
+# Ambientes virtuais
+venv/
+ENV/
+agenda/
+
+# Arquivos compilados
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Configurações locais
+*.env
+*.sqlite3
+
+# Logs
+*.log
+
+# IDEs
+.vscode/
+.idea/
