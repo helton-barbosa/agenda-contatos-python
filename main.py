@@ -30,3 +30,15 @@ def listar_contatos(contatos):
     for i, c in enumerate(contatos):
         fav = "★" if c["favorito"] else ""
         print(f"{i+1}. {c['nome']} {fav} — {c['telefone']} — {c['email']}")
+
+
+def editar_contato(contatos):
+    listar_contatos(contatos)
+    index = int(input("Número do contato: ")) - 1
+    if 0 <= index < len(contatos):
+        contatos[index]["nome"] = input("Novo nome: ")
+        contatos[index]["telefone"] = input("Novo telefone: ")
+        contatos[index]["email"] = input("Novo email: ")
+        print("Contato atualizado com sucesso!")
+    else:
+        print("Contato não encontrado.")
