@@ -1,3 +1,10 @@
+import os
+
+
+def limpar_tela():
+    os.system("cls" if os.name == "nt" else "clear")
+
+
 def menu():
     print("=== AGENDA DE CONTATOS ===")
     print("1. Adicionar contato")
@@ -99,7 +106,9 @@ def main():
     contatos = []
 
     while True:
+        limpar_tela()
         opcao = menu()
+        limpar_tela()
 
         if opcao == "1":
             adicionar_contato(contatos)
