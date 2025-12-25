@@ -49,3 +49,12 @@ def toggle_favorito(contatos):
     index = int(input("Número do contato: ")) - 1
     contatos[index]["favorito"] = not contatos[index]["favorito"]
     print("Status de favorito alterado.")
+
+
+def listar_favoritos(contatos):
+    favoritos = [c for c in contatos if c["favorito"]]
+    if not favoritos:
+        print("Nenhum favorito.")
+        return
+    for c in favoritos:
+        print(f"{c['nome']} — {c['telefone']} — {c['email']} ★")
