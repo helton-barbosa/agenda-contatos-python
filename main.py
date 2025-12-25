@@ -21,3 +21,12 @@ def adicionar_contato(contatos):
         "favorito": False
     })
     print("Contato adicionado com sucesso!")
+
+
+def listar_contatos(contatos):
+    if not contatos:
+        print("Nenhum contato cadastrado.")
+        return
+    for i, c in enumerate(contatos):
+        fav = "★" if c["favorito"] else ""
+        print(f"{i+1}. {c['nome']} {fav} — {c['telefone']} — {c['email']}")
