@@ -58,3 +58,13 @@ def listar_favoritos(contatos):
         return
     for c in favoritos:
         print(f"{c['nome']} — {c['telefone']} — {c['email']} ★")
+
+
+def remover_contato(contatos):
+    listar_contatos(contatos)
+    index = int(input("Número do contato: ")) - 1
+    if 0 <= index < len(contatos):
+        contatos.pop(index)
+        print("Contato removido com sucesso.")
+    else:
+        print("Contato não encontrado.")
