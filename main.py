@@ -1,0 +1,10 @@
+def menu():
+    print("=== AGENDA DE CONTATOS ===")
+    print("1. Adicionar contato")
+    print("2. Listar contatos")
+    print("3. Editar contato")
+    print("4. Favoritar / Desfavoritar")
+    print("5. Listar favoritos")
+    print("6. Remover contato")
+    print("0. Sair")
+    return input("Escolha uma opção: ")
